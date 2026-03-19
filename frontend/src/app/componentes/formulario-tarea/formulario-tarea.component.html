@@ -1,0 +1,60 @@
+<div class="contenedor">
+  <div class="tarjeta-formulario">
+    <h2>{{ modoEdicion ? 'Editar Tarea' : 'Nueva Tarea' }}</h2>
+
+    <div class="alerta alerta-error" *ngIf="mensajeError">
+      {{ mensajeError }}
+    </div>
+
+    <div class="cargando" *ngIf="cargando">
+      <p>Cargando datos de la tarea...</p>
+    </div>
+
+    <form [formGroup]="formulario" (ngSubmit)="guardar()" *ngIf="!cargando">
+      <div class="campo">
+        <label for="titulo">Título <span class="requerido">*</span></label>
+        <input
+          id="titulo"
+          type="text"
+          formControlName="titulo"
+          placeholder="Ingrese el título de la tarea"
+          [class.campo-invalido]="campoTitulo?.invalid && campoTitulo?.touched"
+        />
+        <div class="mensaje-error" *ngIf="campoTitulo?.invalid && campoTitulo?.touched">
+          <span *ngIf="campoTitulo?.errors?.['required']">El título es obligatorio</span>
+          <span *ngIf="campoTitulo?.errors?.['maxlength']">El título no puede superar los 100 caracteres</span>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="descripcion">Descripción</label>
+        <textarea
+          id="descripcion"
+          formControlName="descripcion"
+          placeholder="Ingrese una descripción (opcional)"
+          rows="4"
+          [class.campo-invalido]="campoDescripcion?.invalid && campoDescripcion?.touched"
+        ></textarea>
+        <div class="mensaje-error" *ngIf="campoDescripcion?.invalid && campoDescripcion?.touched">
+          <span *ngIf="campoDescripcion?.errors?.['maxlength']">La descripción no puede superar los 4000 caracteres</span>
+        </div>
+      </div>
+
+      <div class="campo campo-checkbox" *ngIf="modoEdicion">
+        <label class="etiqueta-checkbox">
+          <input type="checkbox" formControlName="completada" />
+          <span>Marcar como completada</span>
+        </label>
+      </div>
+
+      <div class="acciones-formulario">
+        <button type="button" class="btn btn-secundario" (click)="cancelar()" [disabled]="enviando">
+          Cancelar
+        </button>
+        <button type="submit" class="btn btn-primario" [disabled]="enviando">
+          {{ enviando ? 'Guardando...' : (modoEdicion ? 'Actualizar' : 'Guardar') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

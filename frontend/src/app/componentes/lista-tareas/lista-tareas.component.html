@@ -1,0 +1,45 @@
+<div class="contenedor">
+  <div class="encabezado">
+    <h1>Gestión de Tareas</h1>
+    <button class="btn btn-primario" (click)="irACrear()">+ Nueva Tarea</button>
+  </div>
+
+  <div class="alerta alerta-error" *ngIf="mensajeError">
+    {{ mensajeError }}
+  </div>
+  <div class="alerta alerta-exito" *ngIf="mensajeExito">
+    {{ mensajeExito }}
+  </div>
+
+  <div class="cargando" *ngIf="cargando">
+    <p>Cargando tareas...</p>
+  </div>
+
+  <div class="sin-tareas" *ngIf="!cargando && tareas.length === 0">
+    <p>No hay tareas registradas. ¡Crea tu primera tarea!</p>
+  </div>
+
+  <div class="lista-tareas" *ngIf="!cargando && tareas.length > 0">
+    <div class="tarjeta-tarea" *ngFor="let tarea of tareas" [class.completada]="tarea.completada">
+      <div class="tarea-contenido">
+        <input
+          type="checkbox"
+          [checked]="tarea.completada"
+          (change)="toggleCompletada(tarea)"
+          class="checkbox-tarea"
+        />
+        <div class="tarea-info">
+          <h3 class="tarea-titulo">{{ tarea.titulo }}</h3>
+          <p class="tarea-descripcion" *ngIf="tarea.descripcion">{{ tarea.descripcion }}</p>
+          <span class="tarea-estado" [class.estado-completa]="tarea.completada" [class.estado-pendiente]="!tarea.completada">
+            {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+          </span>
+        </div>
+      </div>
+      <div class="tarea-acciones">
+        <button class="btn btn-secundario" (click)="irAEditar(tarea.id!)">Editar</button>
+        <button class="btn btn-peligro" (click)="eliminar(tarea.id!)">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
